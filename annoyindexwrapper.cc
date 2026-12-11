@@ -195,7 +195,7 @@ void AnnoyIndexWrapper::GetNNSByVector(const Nan::FunctionCallbackInfo<v8::Value
     vec, numberOfNeighbors, searchK, &nnIndexes, distancesPtr
   );
 
-  setNNReturnValues(numberOfNeighbors, includeDistances, nnIndexes, distances, info);
+  setNNReturnValues(includeDistances, nnIndexes, distances, info);
 }
 
 void AnnoyIndexWrapper::GetNNSByItem(const Nan::FunctionCallbackInfo<v8::Value>& info) {
@@ -227,7 +227,7 @@ void AnnoyIndexWrapper::GetNNSByItem(const Nan::FunctionCallbackInfo<v8::Value>&
     index, numberOfNeighbors, searchK, &nnIndexes, distancesPtr
   );
 
-  setNNReturnValues(numberOfNeighbors, includeDistances, nnIndexes, distances, info);
+  setNNReturnValues(includeDistances, nnIndexes, distances, info);
 }
 
 void AnnoyIndexWrapper::getSupplementaryGetNNsParams(
@@ -247,9 +247,13 @@ void AnnoyIndexWrapper::getSupplementaryGetNNsParams(
 }
 
 void AnnoyIndexWrapper::setNNReturnValues(
-  int numberOfNeighbors, bool includeDistances,
+  bool includeDistances,
   const std::vector<int>& nnIndexes, const std::vector<float>& distances,
   const Nan::FunctionCallbackInfo<v8::Value>& info) {
+
+  // Annoy returns fewer neighbors than requested when the index has fewer
+  // items, so size the result by what it returned, not by what was asked.
+  int numberOfNeighbors = nnIndexes.size();
 
   // Allocate the neighbors array.
   Local<Array> jsNNIndexes = Nan::New<Array>(numberOfNeighbors);
