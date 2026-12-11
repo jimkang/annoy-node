@@ -30,7 +30,7 @@ class AnnoyIndexWrapper : public Nan::ObjectWrap {
   static bool getFloatArrayParam(const Nan::FunctionCallbackInfo<v8::Value>& info, 
     int paramIndex, float *vec);
   static void setNNReturnValues(
-    int numberOfNeighbors, bool includeDistances,
+    bool includeDistances,
     const std::vector<int>& nnIndexes, const std::vector<float>& distances,
     const Nan::FunctionCallbackInfo<v8::Value>& info);
   static void getSupplementaryGetNNsParams(

@@ -10,6 +10,7 @@ test: tests/data/text8-vector.json
 	node tests/smalltest.js
 	node tests/worker-thread-test.js
 	node tests/smalltest-manhattan.js
+	node tests/fewer-items-than-requested-test.js
 	node tests/basictests.js basic-config.js
 
 big-test: tests/data/GoogleNews-vectors-negative300.json
